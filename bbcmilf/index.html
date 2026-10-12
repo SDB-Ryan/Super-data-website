@@ -121,6 +121,14 @@
   .bb-table th, .bb-table td { padding: 6px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid #efe9dd; }
   .bb-table th { background: #f1ede5; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 
+  .logo-steps { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .logo-box { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .logo-box h3 { margin: 0 0 8px; font-size: 17px; }
+  .logo-box ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .logo-box li { margin-bottom: 6px; }
+  .logo-box textarea { width: 100%; box-sizing: border-box; height: 84px; margin: 10px 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; font: 11px/1.4 var(--mono); resize: vertical; }
+  .logo-fine { font-size: 14px; color: var(--muted); max-width: 720px; margin: 18px 0 0; }
+
   .footer { background: var(--black); color: var(--muted-light); padding: 40px 0 48px; font-size: 14px; border-top: 1px solid #222226; }
   .footer .wordmark { display: inline-block; margin-bottom: 10px; }
   .footer p { margin: 0 0 10px; max-width: 720px; }
@@ -129,7 +137,7 @@
   @media (max-width: 860px) {
     .hero { padding: 28px 0 44px; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .cards, .cards.four { grid-template-columns: minmax(0, 1fr); }
+    .cards, .cards.four, .logo-steps { grid-template-columns: minmax(0, 1fr); }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .section { padding: 48px 0; }
   }
@@ -147,6 +155,7 @@
       <a href="#terminal">Terminal</a>
       <a href="#robots">Robots' entrance</a>
       <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#logos">Logos</a>
       <a class="opt" href="#reviews">Reviews</a>
     </nav>
   </div>
@@ -318,7 +327,37 @@ who shared the link.
     </div>
   </section>
 
-  <section class="section alt" id="reviews">
+  <section class="section alt" id="logos">
+    <div class="wrap">
+      <p class="kicker">Brand services</p>
+      <h2>Custom team logos. No commish required.</h2>
+      <p class="lead">ESPN can still take your own image as a team logo. It just only shows the upload button to league managers. This bookmark shows it to you. Your logo goes through ESPN's own uploader and the whole league sees it. Works in a browser on a computer, not in the ESPN app.</p>
+      <div class="logo-steps">
+        <div class="logo-box">
+          <h3>1. Get the bookmark (once)</h3>
+          <p>Drag this button onto your bookmarks bar:</p>
+          <p><a class="btn btn-amber" href="javascript:(async%20()%20%3D%3E%20%7B%20const%20LABEL%20%3D%20'Select%20from%20Fantasy%20Logo%20Packs'%3B%20const%20findOption%20%3D%20()%20%3D%3E%20%5B...document.querySelectorAll('*')%5D%20.find(n%20%3D%3E%20n.childElementCount%20%3D%3D%3D%200%20%26%26%20n.textContent.trim()%20%3D%3D%3D%20LABEL)%3B%20if%20(!%2Ffantasy%5C.espn%5C.com%5C%2F.*team%5C%2Fsettings%2F.test(location.href))%20%7B%20alert('Open%20your%20ESPN%20Fantasy%20Team%20Settings%20page%20first%2C%20then%20run%20this%20again.')%3B%20return%3B%20%7D%20let%20option%20%3D%20findOption()%3B%20if%20(!option)%20%7B%20const%20btn%20%3D%20%5B...document.querySelectorAll('button')%5D%20.find(b%20%3D%3E%20b.textContent.trim().toUpperCase()%20%3D%3D%3D%20'CHANGE%20TEAM%20LOGO')%3B%20if%20(btn)%20btn.click()%3B%20for%20(let%20i%20%3D%200%3B%20i%20%3C%2020%20%26%26%20!option%3B%20i%2B%2B)%20%7B%20await%20new%20Promise(r%20%3D%3E%20setTimeout(r%2C%20250))%3B%20option%20%3D%20findOption()%3B%20%7D%20%7D%20if%20(!option)%20%7B%20alert('Could%20not%20find%20the%20Change%20Team%20Logo%20window.')%3B%20return%3B%20%7D%20const%20key%20%3D%20Object.keys(option).find(k%20%3D%3E%20k.startsWith('__reactInternalInstance')%20%7C%7C%20k.startsWith('__reactFiber'))%3B%20let%20fiber%20%3D%20option%5Bkey%5D%2C%20modal%20%3D%20null%3B%20for%20(let%20d%20%3D%200%3B%20fiber%20%26%26%20d%20%3C%2060%3B%20d%2B%2B%2C%20fiber%20%3D%20fiber.return)%20%7B%20const%20s%20%3D%20fiber.stateNode%3B%20if%20(s%20%26%26%20s.store%20%26%26%20s.store.optionsList%20%26%26%20s.handleChooseFile)%20%7B%20modal%20%3D%20s%3B%20break%3B%20%7D%20%7D%20if%20(!modal)%20%7B%20alert('ESPN%20may%20have%20changed%20their%20page%3B%20this%20script%20no%20longer%20works.')%3B%20return%3B%20%7D%20const%20list%20%3D%20modal.store.optionsList%3B%20if%20(!list.some(o%20%3D%3E%20o.id%20%3D%3D%3D%201))%20%7B%20modal.store.optionsList%20%3D%20%5Blist%5B0%5D%2C%20%7B%20id%3A%201%2C%20name%3A%20'Upload%20from%20your%20device'%20%7D%2C%20...list.slice(1)%5D%3B%20%7D%20%7D)()%3B" title="Drag me to your bookmarks bar">ESPN logo upload</a></p>
+          <details>
+            <summary>Can't drag it?</summary>
+            <p>Make a new bookmark called "ESPN logo upload" and paste this as the address:</p>
+            <textarea id="logo-code" readonly>javascript:(async%20()%20%3D%3E%20%7B%20const%20LABEL%20%3D%20'Select%20from%20Fantasy%20Logo%20Packs'%3B%20const%20findOption%20%3D%20()%20%3D%3E%20%5B...document.querySelectorAll('*')%5D%20.find(n%20%3D%3E%20n.childElementCount%20%3D%3D%3D%200%20%26%26%20n.textContent.trim()%20%3D%3D%3D%20LABEL)%3B%20if%20(!%2Ffantasy%5C.espn%5C.com%5C%2F.*team%5C%2Fsettings%2F.test(location.href))%20%7B%20alert('Open%20your%20ESPN%20Fantasy%20Team%20Settings%20page%20first%2C%20then%20run%20this%20again.')%3B%20return%3B%20%7D%20let%20option%20%3D%20findOption()%3B%20if%20(!option)%20%7B%20const%20btn%20%3D%20%5B...document.querySelectorAll('button')%5D%20.find(b%20%3D%3E%20b.textContent.trim().toUpperCase()%20%3D%3D%3D%20'CHANGE%20TEAM%20LOGO')%3B%20if%20(btn)%20btn.click()%3B%20for%20(let%20i%20%3D%200%3B%20i%20%3C%2020%20%26%26%20!option%3B%20i%2B%2B)%20%7B%20await%20new%20Promise(r%20%3D%3E%20setTimeout(r%2C%20250))%3B%20option%20%3D%20findOption()%3B%20%7D%20%7D%20if%20(!option)%20%7B%20alert('Could%20not%20find%20the%20Change%20Team%20Logo%20window.')%3B%20return%3B%20%7D%20const%20key%20%3D%20Object.keys(option).find(k%20%3D%3E%20k.startsWith('__reactInternalInstance')%20%7C%7C%20k.startsWith('__reactFiber'))%3B%20let%20fiber%20%3D%20option%5Bkey%5D%2C%20modal%20%3D%20null%3B%20for%20(let%20d%20%3D%200%3B%20fiber%20%26%26%20d%20%3C%2060%3B%20d%2B%2B%2C%20fiber%20%3D%20fiber.return)%20%7B%20const%20s%20%3D%20fiber.stateNode%3B%20if%20(s%20%26%26%20s.store%20%26%26%20s.store.optionsList%20%26%26%20s.handleChooseFile)%20%7B%20modal%20%3D%20s%3B%20break%3B%20%7D%20%7D%20if%20(!modal)%20%7B%20alert('ESPN%20may%20have%20changed%20their%20page%3B%20this%20script%20no%20longer%20works.')%3B%20return%3B%20%7D%20const%20list%20%3D%20modal.store.optionsList%3B%20if%20(!list.some(o%20%3D%3E%20o.id%20%3D%3D%3D%201))%20%7B%20modal.store.optionsList%20%3D%20%5Blist%5B0%5D%2C%20%7B%20id%3A%201%2C%20name%3A%20'Upload%20from%20your%20device'%20%7D%2C%20...list.slice(1)%5D%3B%20%7D%20%7D)()%3B</textarea>
+            <button class="btn btn-ghost" id="logo-copy" type="button">Copy bookmark code</button>
+          </details>
+        </div>
+        <div class="logo-box">
+          <h3>2. Use it</h3>
+          <ol>
+            <li>On ESPN, open your team and go to <strong>Team Settings</strong>.</li>
+            <li>Click the <strong>ESPN logo upload</strong> bookmark.</li>
+            <li>Choose <strong>Upload from your device</strong>, agree to ESPN's image rules, pick your image, crop, save.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="logo-fine">ESPN moderates uploads and says inappropriate images can get an account banned. Choose accordingly. If ESPN changes its page and the bookmark stops working, it says so. Curious what it does? <a href="/bbcmilf/logo-upload.js">Read the script</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
     <div class="wrap">
       <p class="kicker">Reviews</p>
       <h2>What league members would be saying.</h2>
@@ -385,6 +424,12 @@ who shared the link.
   });
   $('bb-download-ai').addEventListener('click', function () { BBPull.downloadAIText(team.value); status.textContent = 'Saved bourbon-boys-for-my-ai.txt. Upload it to your AI chat.'; });
   $('bb-csv').addEventListener('click', function () { BBPull.downloadCSVs(); status.textContent = 'Saved bourbon-boys-data.zip.'; });
+  $('logo-copy').addEventListener('click', function () {
+    var box = $('logo-code'), btn = this;
+    function done() { btn.textContent = 'Copied'; }
+    if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(done, function () { box.select(); });
+    else { box.select(); }
+  });
 })();
 </script>
 </body>
