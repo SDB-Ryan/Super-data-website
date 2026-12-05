@@ -148,7 +148,7 @@
       var missing = Array.from(wanted).filter(function (i) { return !players.has(i); }).sort(function (a, b) { return a - b; });
       if (!missing.length) return null;
       progress('names for ' + missing.length + ' dropped/old players');
-      return kona(week, {filterIds: {value: missing}, limit: missing.length + 10, filterStatsForTopScoringPeriodIds: statsFilter(week)});
+      return kona(week, {filterIds: {value: missing}, filterStatsForTopScoringPeriodIds: statsFilter(week)});
     }).then(function (extra) {
       ((extra || {}).players || []).forEach(function (p) { players.set(p.id, p.player); });
       return assemble(L, pro, OT, FA, D, txRaw, week, status, players);

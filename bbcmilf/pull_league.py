@@ -190,7 +190,7 @@ def build(progress=lambda msg: None):
     missing = sorted(i for i in wanted if i not in players)
     if missing:
         progress('names for %d dropped/old players' % len(missing))
-        extra = kona(week, {'filterIds': {'value': missing}, 'limit': len(missing) + 10,
+        extra = kona(week, {'filterIds': {'value': missing},
                             'filterStatsForTopScoringPeriodIds': stats_filter(week)})
         for p in extra.get('players') or []:
             players[p['id']] = p['player']
