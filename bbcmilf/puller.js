@@ -50,8 +50,8 @@
   // Shown in the team picker before the first pull. Names can change; after a pull, teams() is live.
   var FALLBACK_TEAMS = [
     [1, 'Plan B'], [2, 'Patty Danwinkles'], [3, 'RickShaw'], [4, 'Log of Truth'], [5, 'Frijoles Verdes'],
-    [6, 'House of Pour Decisions'], [7, 'Team DolLewis'], [8, 'Don Cherry Poppers'], [9, 'Alaskan Draft Dodger'],
-    [10, "Brian's Best Team"], [11, 'D Craig'], [12, "Kelly Stafford Haters' Society"]];
+    [6, 'House of Pour Decisions'], [7, "D'z Nutz Cafe"], [8, 'Don Cherry Poppers'], [9, 'Alaskan Draft Dodger'],
+    [10, 'Smelly Brian'], [11, 'MILFord Mammories'], [12, "Kelly Stafford Haters' Society"]];
 
   // ---------- fetching ----------
   function get(url, filt) {
